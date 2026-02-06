@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bobuu ❤️ Janaa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --rose:#f6a6c1;
+  --cream:#fff6eb;
+  --deep:#c94c77;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,var(--cream),var(--rose));
+  overflow-x:hidden;
+}
+
+/* PASSWORD SCREEN */
+#lockScreen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(180deg,#fff6eb,#f6a6c1);
+  z-index:9999;
+}
+
+#lockScreen h1{
+  font-family:'Playfair Display',serif;
+  color:var(--deep);
+  margin-bottom:20px;
+}
+
+input{
+  padding:12px 18px;
+  border-radius:25px;
+  border:2px solid var(--deep);
+  outline:none;
+  text-align:center;
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  background:var(--deep);
+  color:white;
+  margin-top:15px;
+}
+
+/* MAIN SITE hidden initially */
+#mainContent{
+  display:none;
+}
+
+/* Fade animation */
+.fadeIn{
+  animation:fade 1.5s ease forwards;
+}
+@keyframes fade{
+  from{opacity:0}
+  to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD LOCK -->
+<div id="lockScreen">
+  <h1>This Rose Day Is Protected 💌</h1>
+  <p>Only Janaa Can Enter 😌</p>
+  <input type="password" id="password" placeholder="Enter secret name">
+  <button onclick="checkPassword()">Unlock 🌹</button>
+  <p id="error" style="color:#c94c77;margin-top:10px;"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+
+<section style="padding:60px;text-align:center;">
+  <h1 style="color:#c94c77;">Happy Rose Day Janaa 🌹</h1>
+  <p>From Bobuu — Across the miles, always yours 😌</p>
+</section>
+
+</div>
+
+<script>
+/* CHANGE PASSWORD HERE */
+const correctPassword = "mottu";
+
+function checkPassword(){
+  const entered = document.getElementById("password").value.toLowerCase();
+  if(entered === correctPassword){
+    document.getElementById("lockScreen").style.display="none";
+    const main=document.getElementById("mainContent");
+    main.style.display="block";
+    main.classList.add("fadeIn");
+  } else {
+    document.getElementById("error").innerText=
+      "Wrong password 😏 Only Bobuu’s favorite girl knows it 💖";
+  }
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bobuu ❤️ Janaa | Rose Day</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --rose:#f6a6c1;
+  --cream:#fff6eb;
+  --gold:#d4af37;
+  --deep:#c94c77;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,var(--cream),var(--rose));
+  overflow-x:hidden;
+}
+
+/* Floating petals */
+.petal{
+  position:fixed;
+  top:-10%;
+  animation:fall linear infinite;
+  opacity:.8;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg);}
+}
+
+/* Card */
+section{padding:60px 20px}
+.card{
+  max-width:960px;
+  margin:auto;
+  background:rgba(255,255,255,.65);
+  backdrop-filter:blur(14px);
+  border-radius:30px;
+  padding:35px;
+  box-shadow:0 30px 60px rgba(0,0,0,.12);
+  margin-bottom:60px;
+}
+
+/* Hero */
+.hero{text-align:center}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.7rem;
+  color:var(--deep);
+}
+
+/* Rose */
+.rose{
+  width:140px;height:140px;
+  margin:30px auto;
+  border-radius:50%;
+  background:radial-gradient(circle at top,var(--rose),var(--deep));
+  transform:scale(.5);
+  transition:1.2s;
+  cursor:pointer;
+}
+.rose.bloom{transform:scale(1) rotate(360deg);}
+
+/* Nicknames */
+.nickname{
+  font-size:1.4rem;
+  text-align:center;
+  min-height:40px;
+  font-weight:600;
+}
+.tease{
+  display:block;
+  margin:15px auto;
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  background:var(--deep);
+  color:#fff;
+  font-size:1rem;
+}
+
+/* Counter */
+.counter{text-align:center;font-weight:600}
+
+/* Bouquet */
+.vase{text-align:center;font-size:2.5rem;min-height:50px}
+.toast{text-align:center;color:var(--deep);margin-top:10px}
+
+/* Map */
+.ldr-map{max-width:720px;width:100%}
+.typing{text-align:center;font-weight:600;color:var(--deep);margin-top:20px}
+
+/* Proposal glow */
+.glow{animation:glow 2s infinite alternate}
+@keyframes glow{
+  from{box-shadow:0 0 25px rgba(255,79,139,.4)}
+  to{box-shadow:0 0 55px rgba(255,79,139,.75)}
+}
+
+/* Buttons */
+.yes,.no{
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:1.1rem;
+}
+.yes{background:#ff4f8b;color:#fff}
+.no{background:#ccc;position:absolute}
+
+/* Music */
+.music{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  border:none;
+  border-radius:50%;
+  padding:14px;
+  background:var(--deep);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* Floating petals */
+for(let i=0;i<35;i++){
+  let p=document.createElement("div");
+  p.className="petal";
+  p.innerText="🌸";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=8+Math.random()*12+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+<section class="card hero">
+  <h1>Happy Rose Day Janaa 🌹</h1>
+  <p>From Bobuu — across the miles, always yours 😌</p>
+  <div class="rose" onclick="this.classList.add('bloom')"></div>
+</section>
+
+<section class="card">
+  <h2 style="text-align:center;">One Girl, 1000 Names 😏</h2>
+  <div class="nickname" id="nick"></div>
+  <button class="tease" onclick="tease()">Tease Me 😌</button>
+</section>
+
+<section class="card counter">
+  <p>Counting every second until the distance is zero ⏳</p>
+  <div id="timer"></div>
+</section>
+
+<section class="card">
+  <h2 style="text-align:center;">Rose Bouquet 🌹</h2>
+  <div class="vase" id="vase"></div>
+  <button class="tease" onclick="addRose()">Send Rose 🌹</button>
+  <div class="toast" id="toast"></div>
+</section>
+
+<section class="card">
+  <h2 style="text-align:center;">Miles Apart, Hearts Together 💞</h2>
+
+  <svg viewBox="0 0 700 380" class="ldr-map">
+    <path d="M200 40 L250 20 L300 40 L330 80 L360 120 L340 160
+             L360 210 L330 260 L300 300 L260 330 L230 310
+             L210 260 L190 220 L170 180 L150 140 L160 90 Z"
+          fill="rgba(212,175,55,.2)"/>
+
+    <line x1="180" y1="180" x2="520" y2="150"
+          stroke="#d4af37" stroke-width="3"
+          stroke-dasharray="6 8"/>
+
+    <text id="heart" font-size="26">❤️</text>
+
+    <circle cx="180" cy="180" r="7" fill="#c94c77"
+      onclick="alert('Jalandhar 💕\\nTum mere dil ke bilkul paas ho')"/>
+    <circle cx="520" cy="150" r="7" fill="#c94c77"
+      onclick="alert('Mount Abu ❤️\\nYahin se har din tumhe miss karta hoon')"/>
+  </svg>
+
+  <p class="typing" id="typing"></p>
+</section>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music" onclick="toggleMusic()">🎵</button>
+
+<script>
+/* Nicknames */
+const names=["Mottu","Panda","Mera Dhokala","Meri Bagooo","Meri Khasam","Suju Puju","Meri Shemdii","Mera Suar","Peppa Pig","Mera Bandar","Meri Ardhangani"];
+let n=0;
+setInterval(()=>{document.getElementById("nick").innerText=names[n++%names.length]},120);
+
+function tease(){
+  alert(names[Math.floor(Math.random()*names.length)]+" 😝");
+}
+
+/* Timer */
+const start=new Date("2024-12-24T00:00:00");
+setInterval(()=>{
+  let diff=new Date()-start;
+  let d=Math.floor(diff/86400000);
+  let h=Math.floor(diff/3600000)%24;
+  let m=Math.floor(diff/60000)%60;
+  document.getElementById("timer").innerText=
+    `${d} days ${h} hrs ${m} mins together 💕`;
+},1000);
+
+/* Roses */
+let count=0;
+const msgs=[
+  "Even if you are a Shemdii, you're MY Shemdii 😌",
+  "One rose = one kiss owed 💋",
+  "Distance crying in corner 🌍"
+];
+function addRose(){
+  count++;
+  document.getElementById("vase").innerText="🌹".repeat(count);
+  document.getElementById("toast").innerText=
+    msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+/* Heart animation */
+const heart=document.getElementById("heart");
+let p=0;
+function move(){
+  let x=180+(520-180)*p;
+  let y=180+(150-180)*p;
+  heart.setAttribute("x",x);
+  heart.setAttribute("y",y);
+  p+=0.002;
+  if(p<1)requestAnimationFrame(move);
+  else snap();
+}
+move();
+
+const music=document.getElementById("music");
+music.volume=0;
+
+function snap(){
+  heart.textContent="💖";
+  fadeMusic();
+  typeText();
+}
+
+/* Music fade */
+function fadeMusic(){
+  music.play();
+  let v=0;
+  let f=setInterval(()=>{
+    if(v<0.6){v+=0.02;music.volume=v}else clearInterval(f)
+  },100);
+}
+function toggleMusic(){music.paused?music.play():music.pause();}
+
+/* Typing */
+const line="Soon → No Distance 💞";
+let i=0;
+function typeText(){
+  const el=document.getElementById("typing");
+  if(i<line.length){
+    el.innerHTML+=line[i++];
+    setTimeout(typeText,80);
+  }else proposal();
+}
+
+/* Proposal */
+function proposal(){
+  const s=document.createElement("section");
+  s.className="card glow";
+  s.innerHTML=`
+    <h2 style="text-align:center;">Will you be my Valentine? 💍</h2>
+    <div style="text-align:center;margin-top:20px">
+      <button class="yes" onclick="acceptValentine()">Yes 💖</button>
+      <button class="no" onmouseover="run(this)">No</button>
+    </div>`;
+  document.body.appendChild(s);
+}
+
+function run(btn){
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+/* WhatsApp YES confirmation */
+function acceptValentine(){
+  document.body.innerHTML=`
+    <div style="height:100vh;display:flex;
+    justify-content:center;align-items:center;
+    flex-direction:column;
+    background:linear-gradient(180deg,#fff6eb,#f6a6c1);
+    color:#c94c77;text-align:center">
+      <h1>You said YES 💍❤️</h1>
+      <p>Sending your answer to Bobuu… 😌</p>
+    </div>`;
+  setTimeout(()=>{
+    const msg=encodeURIComponent(
+      "Bobuu… I accept your rose i will be your forever valentine no matter how many misunderstanding we to face no matter hum kitni baar bhi pakkde jate hai me bss teri hun bobuuu yah janaa humesha huemessssshhaaaaaaaa apne cidhcokle ki hai💎♥️\nonly janaa and bobuuu always together No distance, only us💎♥️"
+    );
+    window.location.href="https://wa.me/916377775647?text="+msg;
+  },1800);
+}
+</script>
+
+</body>
+</html>
